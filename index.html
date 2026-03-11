@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Abdelrahman Mohamed – Instructor (Freelancer) @ Career 180, Flutter & Mobile App Developer, UI/UX Enthusiast, Soft Skills Trainer, Open Source Contributor." />
+  <title>Abdelrahman Mohamed | Portfolio</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+
+  <!-- Tailwind custom config -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primaryDark: '#0D0F1A',
+            secondaryDark: '#2C2F4A',
+            accentDark: '#FF6B6B',
+            textDark: '#E0E0E0',
+            primaryLight: '#F2F2F7',
+            secondaryLight: '#A3CEF1',
+            accentLight: '#FF6B6B',
+            textLight: '#1C1C1C',
+          },
+          boxShadow: {
+            soft: '0 18px 45px rgba(15,23,42,0.4)',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-12px)' },
+            },
+            fadeUp: {
+              '0%': { opacity: 0, transform: 'translateY(24px)' },
+              '100%': { opacity: 1, transform: 'translateY(0)' },
+            },
+            gradientMove: {
+              '0%, 100%': { 'background-position': '0% 50%' },
+              '50%': { 'background-position': '100% 50%' },
+            },
+          },
+          animation: {
+            float: 'float 4s ease-in-out infinite',
+            'fade-up': 'fadeUp 0.7s ease-out forwards',
+            'gradient-move': 'gradientMove 12s ease infinite',
+          },
+        },
+      },
+    }
+  </script>
+
+  <!-- Custom global styles -->
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+
+<body
+  class="min-h-screen bg-primaryLight text-textLight dark:bg-primaryDark dark:text-textDark transition-colors duration-500">
+  <!-- Subtle animated gradient background -->
+  <div
+    class="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(circle_at_top_left,_#FF6B6B22,_transparent_55%),radial-gradient(circle_at_bottom_right,_#A3CEF122,_transparent_55%)] animate-gradient-move">
+  </div>
+
+  <!-- Navbar -->
+  <header
+    class="sticky top-0 z-30 border-b border-white/10 bg-primaryLight/80 backdrop-blur dark:bg-primaryDark/80">
+    <nav class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 md:px-8">
+      <a href="#home" class="flex items-center gap-2">
+        <div
+          class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-accentLight to-secondaryLight text-white shadow-soft dark:from-accentDark dark:to-secondaryDark">
+          <span class="text-lg font-semibold">AM</span>
+        </div>
+        <div class="hidden text-left sm:block">
+          <p class="text-xs font-medium uppercase tracking-[0.2em] text-secondaryDark dark:text-secondaryLight">
+            Abdelrahman Mohamed
+          </p>
+          <p class="text-xs text-slate-500 dark:text-slate-300">Flutter & Mobile Developer</p>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <ul class="hidden items-center gap-6 text-sm font-medium md:flex">
+        <li><a href="#home" class="nav-link text-slate-700 transition hover:text-accentLight dark:text-slate-200">Home</a></li>
+        <li><a href="#about" class="nav-link text-slate-700 transition hover:text-accentLight dark:text-slate-200">About</a></li>
+        <li><a href="#education" class="nav-link text-slate-700 transition hover:text-accentLight dark:text-slate-200">Education</a></li>
+        <li><a href="#experience" class="nav-link text-slate-700 transition hover:text-accentLight dark:text-slate-200">Experience</a></li>
+        <li><a href="#projects" class="nav-link text-slate-700 transition hover:text-accentLight dark:text-slate-200">Projects</a></li>
+        <li><a href="#certificates" class="nav-link text-slate-700 transition hover:text-accentLight dark:text-slate-200">Certificates</a></li>
+        <li><a href="#testimonials" class="nav-link text-slate-700 transition hover:text-accentLight dark:text-slate-200">Testimonials</a></li>
+        <li><a href="#services" class="nav-link text-slate-700 transition hover:text-accentLight dark:text-slate-200">Services</a></li>
+        <li><a href="#contact" class="nav-link text-slate-700 transition hover:text-accentLight dark:text-slate-200">Contact</a></li>
+      </ul>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-3">
+        <!-- Theme Toggle -->
+        <button id="theme-toggle" class="relative flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-secondaryLight/60 text-slate-900 shadow-sm transition hover:scale-105 hover:bg-secondaryLight dark:bg-secondaryDark/60 dark:text-slate-50"
+          aria-label="Toggle dark mode">
+          <span id="theme-icon-sun" class="hidden text-lg">☀️</span>
+          <span id="theme-icon-moon" class="text-lg">🌙</span>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn"
+          class="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/70 text-slate-900 shadow-sm transition hover:bg-white dark:bg-slate-800 dark:text-white md:hidden"
+          aria-label="Toggle navigation">
+          <span class="sr-only">Open navigation</span>
+          <div class="space-y-1.5">
+            <span class="block h-0.5 w-5 rounded bg-current"></span>
+            <span class="block h-0.5 w-4 rounded bg-current"></span>
+            <span class="block h-0.5 w-5 rounded bg-current"></span>
+          </div>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu"
+      class="mobile-menu hidden border-t border-white/10 bg-primaryLight/95 px-4 py-3 text-sm font-medium shadow-lg dark:bg-primaryDark/95 md:hidden">
+      <ul class="flex flex-col gap-2">
+        <li><a href="#home" class="mobile-link block rounded px-2 py-1.5 hover:bg-secondaryLight/30 dark:hover:bg-secondaryDark/40">Home</a></li>
+        <li><a href="#about" class="mobile-link block rounded px-2 py-1.5 hover:bg-secondaryLight/30 dark:hover:bg-secondaryDark/40">About</a></li>
+        <li><a href="#education" class="mobile-link block rounded px-2 py-1.5 hover:bg-secondaryLight/30 dark:hover:bg-secondaryDark/40">Education</a></li>
+        <li><a href="#experience" class="mobile-link block rounded px-2 py-1.5 hover:bg-secondaryLight/30 dark:hover:bg-secondaryDark/40">Experience</a></li>
+        <li><a href="#projects" class="mobile-link block rounded px-2 py-1.5 hover:bg-secondaryLight/30 dark:hover:bg-secondaryDark/40">Projects</a></li>
+        <li><a href="#certificates" class="mobile-link block rounded px-2 py-1.5 hover:bg-secondaryLight/30 dark:hover:bg-secondaryDark/40">Certificates</a></li>
+        <li><a href="#testimonials" class="mobile-link block rounded px-2 py-1.5 hover:bg-secondaryLight/30 dark:hover:bg-secondaryDark/40">Testimonials</a></li>
+        <li><a href="#services" class="mobile-link block rounded px-2 py-1.5 hover:bg-secondaryLight/30 dark:hover:bg-secondaryDark/40">Services</a></li>
+        <li><a href="#contact" class="mobile-link block rounded px-2 py-1.5 hover:bg-secondaryLight/30 dark:hover:bg-secondaryDark/40">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl px-4 pb-16 pt-10 md:px-8 md:pt-16">
+    <!-- Home / Hero -->
+    <section id="home"
+      class="section-observe grid gap-10 rounded-3xl border border-white/10 bg-white/70 p-6 shadow-soft ring-1 ring-black/5 backdrop-blur-md dark:bg-slate-900/70 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] md:p-10">
+      <div class="flex flex-col justify-center gap-5">
+        <p class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.23em] text-secondaryDark dark:text-secondaryLight">
+          Instructor • Flutter • Mobile
+        </p>
+        <h1 class="text-balance text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl lg:text-5xl">
+          Abdelrahman Mohamed
+        </h1>
+        <p class="text-sm font-medium text-accentLight dark:text-accentDark">
+          Instructor (Freelancer) @ Career 180 · Flutter Developer · Mobile App Developer · UI/UX Enthusiast · Soft
+          Skills Trainer · Open Source Contributor · Passionate About Building Mobile Solutions
+        </p>
+        <p class="max-w-2xl text-sm text-slate-600 dark:text-slate-300 sm:text-base">
+          I design and build high‑quality mobile experiences that feel fast, intuitive, and delightful across Android
+          and iOS – with a strong focus on clean architecture, performance, and real business value.
+        </p>
+
+        <!-- Hero buttons -->
+        <div class="mt-1 flex flex-wrap items-center gap-3">
+          <a href="assets/cv/Abdelrhman_Mohamed_CV.pdf" download
+            class="btn-primary group inline-flex items-center gap-2 rounded-full border border-transparent bg-accentLight px-5 py-2.5 text-sm font-semibold text-white shadow-soft transition hover:-translate-y-0.5 hover:bg-accentLight/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accentLight focus-visible:ring-offset-2 dark:bg-accentDark dark:hover:bg-accentDark/90">
+            <span>Download CV</span>
+            <svg class="h-4 w-4 transition group-hover:translate-y-0.5" viewBox="0 0 20 20" fill="currentColor">
+              <path
+                d="M10.75 2.5a.75.75 0 0 0-1.5 0v8.19L6.28 7.72a.75.75 0 0 0-1.06 1.06l4.25 4.25a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 0 0-1.06-1.06l-2.97 2.97V2.5Z" />
+              <path
+                d="M3.5 12.75a.75.75 0 0 1 .75-.75h11.5a.75.75 0 0 1 0 1.5H4.25a.75.75 0 0 1-.75-.75Z" />
+            </svg>
+          </a>
+
+          <a href="#projects"
+            class="group inline-flex items-center gap-2 rounded-full border border-secondaryLight/60 bg-secondaryLight/20 px-5 py-2.5 text-sm font-semibold text-slate-900 shadow-sm transition hover:-translate-y-0.5 hover:bg-secondaryLight/40 dark:border-secondaryDark/60 dark:bg-secondaryDark/10 dark:text-slate-50 dark:hover:bg-secondaryDark/30">
+            <span>View Projects</span>
+            <span
+              class="flex h-6 w-6 items-center justify-center rounded-full bg-accentLight/10 text-accentLight transition group-hover:bg-accentLight/20 dark:text-accentDark">
+              →
+            </span>
+          </a>
+        </div>
+
+        <!-- Stats -->
+        <div class="mt-4 grid grid-cols-3 gap-3 text-center text-xs sm:text-sm">
+          <div class="rounded-2xl border border-white/10 bg-secondaryLight/10 p-3 dark:bg-secondaryDark/10">
+            <p class="counter text-lg font-bold text-slate-900 dark:text-white" data-target="8">0</p>
+            <p class="mt-1 text-[11px] text-slate-600 dark:text-slate-300">Projects Completed</p>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-secondaryLight/10 p-3 dark:bg-secondaryDark/10">
+            <p class="counter text-lg font-bold text-slate-900 dark:text-white" data-target="2.5">0</p>
+            <p class="mt-1 text-[11px] text-slate-600 dark:text-slate-300">Years Experience</p>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-secondaryLight/10 p-3 dark:bg-secondaryDark/10">
+            <p class="counter text-lg font-bold text-slate-900 dark:text-white" data-target="4">0</p>
+            <p class="mt-1 text-[11px] text-slate-600 dark:text-slate-300">Companies Taught At</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero image -->
+      <div class="relative flex items-center justify-center">
+        <div
+          class="absolute -inset-6 rounded-[2.5rem] bg-gradient-to-br from-accentLight/40 via-secondaryLight/20 to-transparent blur-3xl dark:from-accentDark/35 dark:via-secondaryDark/30">
+        </div>
+        <div
+          class="relative h-full max-h-[360px] w-full max-w-[360px] rounded-[2.3rem] border border-white/20 bg-gradient-to-b from-white/90 to-secondaryLight/20 p-2 shadow-soft backdrop-blur dark:from-slate-900/90 dark:to-secondaryDark/20">
+          <div
+            class="flex h-full flex-col items-center justify-between rounded-[1.8rem] bg-slate-950/90 p-4 text-white shadow-inner dark:bg-slate-900">
+            <div class="relative w-full flex-1">
+              <!-- Replace src with your local image -->
+              <img src="assets/images/profile.jpg" alt="Abdelrahman Mohamed"
+                class="mx-auto h-40 w-40 rounded-3xl object-cover shadow-lg ring-2 ring-accentLight/60 dark:ring-accentDark/70" />
+              <span
+                class="absolute -left-3 top-4 rounded-full bg-secondaryLight/90 px-2 py-1 text-[11px] font-semibold text-slate-900 shadow-sm dark:bg-secondaryDark/90 dark:text-white">
+                Available for Work
+              </span>
+              <span
+                class="absolute -right-3 bottom-4 flex items-center gap-1 rounded-full bg-accentLight/90 px-2 py-1 text-[11px] font-semibold text-white shadow-sm dark:bg-accentDark/90">
+                <span class="h-2 w-2 rounded-full bg-green-400"></span> Remote & On-site
+              </span>
+            </div>
+            <div class="mt-4 w-full rounded-2xl bg-slate-900/80 p-3 text-xs text-slate-300">
+              <p class="font-semibold text-white">“I help teams and startups ship beautiful Flutter apps faster.”</p>
+              <p class="mt-1 text-[11px] text-slate-400">Instructor @ Career 180 · Ministry of Communications</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="section-observe mt-16 scroll-mt-24">
+      <div class="grid gap-10 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+        <div>
+          <h2 class="section-heading">About</h2>
+          <p class="mt-4 text-sm leading-relaxed text-slate-600 dark:text-slate-200">
+            My name is <span class="font-semibold text-accentLight dark:text-accentDark">Abdelrahman Mohamed</span>, a
+            Mobile App Developer with <span class="font-semibold">2.5 years of experience</span> specializing in
+            Flutter.
+          </p>
+          <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-200">
+            I have worked on <span class="font-semibold">8 strong projects</span> focusing on performance, clean
+            architecture, and seamless UX. I am also a <span class="font-semibold">Freelance Instructor</span>, teaching
+            Flutter in more than <span class="font-semibold">4 companies</span> and with the
+            <span class="font-semibold">Ministry of Communications</span>.
+          </p>
+          <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-200">
+            I am passionate about continuous learning, knowledge sharing, and building mobile apps that solve real
+            problems and create meaningful impact for users and businesses.
+          </p>
+
+          <!-- Pill skills -->
+          <div class="mt-4 flex flex-wrap gap-2 text-xs">
+            <span
+              class="rounded-full bg-secondaryLight/30 px-3 py-1 font-medium text-slate-900 dark:bg-secondaryDark/40 dark:text-slate-50">Clean
+              Architecture</span>
+            <span
+              class="rounded-full bg-secondaryLight/30 px-3 py-1 font-medium text-slate-900 dark:bg-secondaryDark/40 dark:text-slate-50">State
+              Management (Bloc, Provider)</span>
+            <span
+              class="rounded-full bg-secondaryLight/30 px-3 py-1 font-medium text-slate-900 dark:bg-secondaryDark/40 dark:text-slate-50">REST
+              APIs</span>
+            <span
+              class="rounded-full bg-secondaryLight/30 px-3 py-1 font-medium text-slate-900 dark:bg-secondaryDark/40 dark:text-slate-50">Teaching
+              & Mentoring</span>
+          </div>
+        </div>
+
+        <!-- Skill bars -->
+        <div
+          class="rounded-3xl border border-white/10 bg-white/80 p-5 shadow-soft backdrop-blur-md dark:bg-slate-900/80">
+          <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Core Expertise</h3>
+          <div class="mt-4 space-y-4">
+            <div>
+              <div class="flex items-center justify-between text-[11px] font-medium text-slate-600 dark:text-slate-300">
+                <span>Flutter & Dart</span><span>90%</span>
+              </div>
+              <div class="mt-1 h-2 rounded-full bg-slate-200/70 dark:bg-slate-800">
+                <div class="skill-bar h-2 rounded-full bg-gradient-to-r from-accentLight to-secondaryLight dark:from-accentDark dark:to-secondaryDark"
+                  data-level="90"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex items-center justify-between text-[11px] font-medium text-slate-600 dark:text-slate-300">
+                <span>Mobile Architecture & State Management</span><span>85%</span>
+              </div>
+              <div class="mt-1 h-2 rounded-full bg-slate-200/70 dark:bg-slate-800">
+                <div class="skill-bar h-2 rounded-full bg-gradient-to-r from-accentLight to-secondaryLight dark:from-accentDark dark:to-secondaryDark"
+                  data-level="85"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex items-center justify-between text-[11px] font-medium text-slate-600 dark:text-slate-300">
+                <span>UI/UX for Mobile</span><span>80%</span>
+              </div>
+              <div class="mt-1 h-2 rounded-full bg-slate-200/70 dark:bg-slate-800">
+                <div class="skill-bar h-2 rounded-full bg-gradient-to-r from-accentLight to-secondaryLight dark:from-accentDark dark:to-secondaryDark"
+                  data-level="80"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex items-center justify-between text-[11px] font-medium text-slate-600 dark:text-slate-300">
+                <span>Training & Soft Skills</span><span>88%</span>
+              </div>
+              <div class="mt-1 h-2 rounded-full bg-slate-200/70 dark:bg-slate-800">
+                <div class="skill-bar h-2 rounded-full bg-gradient-to-r from-accentLight to-secondaryLight dark:from-accentDark dark:to-secondaryDark"
+                  data-level="88"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education" class="section-observe mt-16 scroll-mt-24">
+      <h2 class="section-heading">Education</h2>
+      <div class="mt-6 grid gap-6 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+        <div
+          class="rounded-3xl border border-white/10 bg-white/80 p-6 shadow-soft backdrop-blur-md dark:bg-slate-900/80">
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span class="rounded-full bg-secondaryLight/40 px-3 py-1 font-semibold text-slate-900 dark:bg-secondaryDark/40 dark:text-slate-50">Bachelor's Degree</span>
+            <span class="rounded-full bg-secondaryLight/30 px-3 py-1 font-medium text-slate-900 dark:bg-secondaryDark/30 dark:text-slate-50">Management Information Systems (MIS)</span>
+            <span class="rounded-full bg-green-500/15 px-3 py-1 text-[11px] font-semibold text-green-700 dark:text-green-300">Grade: Very Good</span>
+          </div>
+          <h3 class="mt-4 text-lg font-semibold text-slate-900 dark:text-white">
+            Bachelor's Degree in Management Information Systems (MIS)
+          </h3>
+          <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">
+            Obour Higher Institute for Management, Computers & Information Systems
+          </p>
+        </div>
+
+        <div
+          class="flex items-center justify-center rounded-3xl border border-dashed border-secondaryLight/60 bg-secondaryLight/10 p-5 text-xs text-slate-700 dark:border-secondaryDark/60 dark:bg-secondaryDark/10 dark:text-slate-200">
+          <p class="max-w-xs text-center">
+            Strong MIS background helps me connect business goals with technical decisions, ensuring every app serves a
+            clear purpose and measurable outcome.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience" class="section-observe mt-16 scroll-mt-24">
+      <h2 class="section-heading">Experience</h2>
+      <div class="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+        <ol class="relative border-l border-secondaryLight/60 dark:border-secondaryDark/60">
+          <!-- Career 180 / Instructor roles etc. Use given experiences -->
+          <li class="timeline-item">
+            <div class="timeline-dot">
+              🎓
+            </div>
+            <div class="timeline-card">
+              <h3 class="text-sm font-semibold text-slate-900 dark:text-white">
+                Freelance Instructor – Flutter
+              </h3>
+              <p class="mt-1 text-xs font-medium text-secondaryDark dark:text-secondaryLight">
+                Career 180 · Multiple Companies · Ministry of Communications
+              </p>
+              <p class="mt-1 text-[11px] uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">
+                2022 – Present
+              </p>
+              <p class="mt-2 text-sm text-slate-600 dark:text-slate-200">
+                Deliver structured Flutter training programs and workshops, focusing on fundamentals, architecture,
+                state management, and production practices. Help students and junior developers build real apps from
+                zero to deployment.
+              </p>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot">
+              💼
+            </div>
+            <div class="timeline-card">
+              <h3 class="text-sm font-semibold text-slate-900 dark:text-white">
+                Freelance Flutter Developer
+              </h3>
+              <p class="mt-1 text-xs font-medium text-secondaryDark dark:text-secondaryLight">
+                Remote · KSA · Jordan and more
+              </p>
+              <p class="mt-1 text-[11px] uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">
+                2023 – Present
+              </p>
+              <p class="mt-2 text-sm text-slate-600 dark:text-slate-200">
+                Built and maintained custom Flutter apps for clients across different domains, handling everything from
+                requirements and UI/UX to architecture, integration, and publishing.
+              </p>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot">
+              ⚡
+            </div>
+            <div class="timeline-card">
+              <h3 class="text-sm font-semibold text-slate-900 dark:text-white">
+                Flutter Developer – Payer EG
+              </h3>
+              <p class="mt-1 text-xs font-medium text-secondaryDark dark:text-secondaryLight">
+                Mobile & Web Solutions
+              </p>
+              <p class="mt-1 text-[11px] uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">
+                2022 – 2023
+              </p>
+              <p class="mt-2 text-sm text-slate-600 dark:text-slate-200">
+                Developed and managed cross‑platform apps and web frontends, collaborating closely with designers and
+                backend teams to deliver reliable financial solutions.
+              </p>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot">
+              ⚙️
+            </div>
+            <div class="timeline-card">
+              <h3 class="text-sm font-semibold text-slate-900 dark:text-white">
+                Flutter Developer – Scorpion
+              </h3>
+              <p class="mt-1 text-xs font-medium text-secondaryDark dark:text-secondaryLight">
+                Mobile Apps & Websites
+              </p>
+              <p class="mt-1 text-[11px] uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">
+                2021 – 2022
+              </p>
+              <p class="mt-2 text-sm text-slate-600 dark:text-slate-200">
+                Contributed to feature development, performance tuning, and UI improvements to ensure smooth user
+                experiences across multiple products.
+              </p>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot">
+              🛢️
+            </div>
+            <div class="timeline-card">
+              <h3 class="text-sm font-semibold text-slate-900 dark:text-white">
+                Flutter Developer – CAMP Petroleum Services
+              </h3>
+              <p class="mt-1 text-xs font-medium text-secondaryDark dark:text-secondaryLight">
+                Internal Tools & Operations
+              </p>
+              <p class="mt-1 text-[11px] uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">
+                2021 – 2022
+              </p>
+              <p class="mt-2 text-sm text-slate-600 dark:text-slate-200">
+                Delivered mobile tools that digitized workflows and improved efficiency, focusing on reliability and
+                clear UI for non‑technical users.
+              </p>
+            </div>
+          </li>
+        </ol>
+
+        <div
+          class="rounded-3xl border border-white/10 bg-white/80 p-5 text-sm shadow-soft backdrop-blur-md dark:bg-slate-900/80">
+          <h3 class="text-sm font-semibold text-slate-900 dark:text-white">What this means for you</h3>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-200">
+            You get a mix of <span class="font-semibold">industry delivery experience</span> and
+            <span class="font-semibold">teaching experience</span>, which means I can both build and clearly communicate
+            solutions – ideal for startups, teams, and training programs.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="section-observe mt-16 scroll-mt-24">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <h2 class="section-heading">Projects</h2>
+        <p class="max-w-md text-xs text-slate-600 dark:text-slate-300">
+          Selected projects showing e‑commerce, media, productivity, AI, and graduation‑level work. Click any project
+          card to view more details in a modal.
+        </p>
+      </div>
+
+      <div class="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+        <!-- E-Commerce App -->
+        <article
+          class="project-card group cursor-pointer rounded-3xl border border-white/10 bg-white/80 p-4 shadow-soft transition hover:-translate-y-1 hover:border-accentLight/70 hover:shadow-xl dark:bg-slate-900/80"
+          data-project='{
+            "title": "E-Commerce App",
+            "client": "Personal / Training Project",
+            "description": "A full-featured Flutter e-commerce application with authentication, product catalog, cart, and orders.",
+            "role": "Flutter Developer (architecture, UI, state management, API integration).",
+            "challenges": "Designing a scalable state-management approach and keeping UI smooth while loading and filtering many products.",
+            "solutions": "Used clean architecture, proper separation of layers, and efficient API pagination with caching strategies.",
+            "impact": "Improved user flow from browsing to checkout and serves as a strong reference implementation for training.",
+            "github": "https://github.com/AbdelrhmanMohameddd/EcommerceApp"
+          }'>
+          <div class="relative overflow-hidden rounded-2xl">
+            <img src="assets/images/projects/1.png" alt="E-Commerce App"
+              class="h-40 w-full rounded-2xl object-cover transition duration-500 group-hover:scale-105" />
+            <div
+              class="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-950/10 to-transparent opacity-90">
+            </div>
+            <span
+              class="absolute left-3 top-3 rounded-full bg-accentLight/90 px-2 py-0.5 text-[11px] font-semibold text-white shadow-sm dark:bg-accentDark/90">
+              Commerce · Flutter
+            </span>
+          </div>
+          <div class="mt-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm font-semibold text-slate-900 dark:text-white">E-Commerce App</h3>
+              <a href="https://github.com/AbdelrhmanMohameddd/EcommerceApp" target="_blank"
+                class="inline-flex items-center gap-1 text-[11px] font-medium text-accentLight hover:underline dark:text-accentDark">
+                GitHub
+                <span>↗</span>
+              </a>
+            </div>
+            <p class="mt-1 text-xs text-slate-600 dark:text-slate-300">
+              Complete e‑commerce flow: auth, catalog, cart, and orders.
+            </p>
+          </div>
+        </article>
+
+        <!-- Movies App -->
+        <article
+          class="project-card group cursor-pointer rounded-3xl border border-white/10 bg-white/80 p-4 shadow-soft transition hover:-translate-y-1 hover:border-accentLight/70 hover:shadow-xl dark:bg-slate-900/80"
+          data-project='{
+            "title": "Movies App",
+            "client": "Personal / Portfolio Project",
+            "description": "A movies discovery app for trending, upcoming, and searched titles using a REST API.",
+            "role": "Flutter Developer (networking, UI, error handling).",
+            "challenges": "Managing multiple API endpoints, loading states, and error states while keeping the UX responsive.",
+            "solutions": "Introduced proper caching, skeleton loaders, and clear error messaging.",
+            "impact": "Great showcase of API-driven Flutter UI and clean separation of concerns.",
+            "github": "https://github.com/AbdelrhmanMohameddd/MoviseApp"
+          }'>
+          <div class="relative overflow-hidden rounded-2xl">
+            <img src="assets/images/projects/3.png" alt="Movies App"
+              class="h-40 w-full rounded-2xl object-cover transition duration-500 group-hover:scale-105" />
+            <div
+              class="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-950/10 to-transparent opacity-90">
+            </div>
+            <span
+              class="absolute left-3 top-3 rounded-full bg-secondaryLight/90 px-2 py-0.5 text-[11px] font-semibold text-slate-900 shadow-sm dark:bg-secondaryDark/90 dark:text-white">
+              Movies · REST API
+            </span>
+          </div>
+          <div class="mt-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Movies App</h3>
+              <a href="https://github.com/AbdelrhmanMohameddd/MoviseApp" target="_blank"
+                class="inline-flex items-center gap-1 text-[11px] font-medium text-accentLight hover:underline dark:text-accentDark">
+                GitHub
+                <span>↗</span>
+              </a>
+            </div>
+            <p class="mt-1 text-xs text-slate-600 dark:text-slate-300">
+              Discover and explore trending, upcoming, and searched movies.
+            </p>
+          </div>
+        </article>
+
+        <!-- To-Do App -->
+        <article
+          class="project-card group cursor-pointer rounded-3xl border border-white/10 bg-white/80 p-4 shadow-soft transition hover:-translate-y-1 hover:border-accentLight/70 hover:shadow-xl dark:bg-slate-900/80"
+          data-project='{
+            "title": "To-Do App",
+            "client": "Personal Productivity Project",
+            "description": "Task management app using Flutter, Sqflite, and BLoC pattern.",
+            "role": "Flutter Developer (database, state management, UI).",
+            "challenges": "Keeping local data consistent and reliable across multiple screens and filters.",
+            "solutions": "Used Sqflite with BLoC to centralize logic and ensure predictable state updates.",
+            "impact": "Demonstrates offline‑ready local data handling and layered architecture.",
+            "github": "https://github.com/AbdelrhmanMohameddd/ToDo"
+          }'>
+          <div class="relative overflow-hidden rounded-2xl">
+            <img src="assets/images/projects/2.png" alt="To-Do App"
+              class="h-40 w-full rounded-2xl object-cover transition duration-500 group-hover:scale-105" />
+            <div
+              class="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-950/10 to-transparent opacity-90">
+            </div>
+            <span
+              class="absolute left-3 top-3 rounded-full bg-green-500/90 px-2 py-0.5 text-[11px] font-semibold text-white shadow-sm">
+              Productivity
+            </span>
+          </div>
+          <div class="mt-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm font-semibold text-slate-900 dark:text-white">To-Do App</h3>
+              <a href="https://github.com/AbdelrhmanMohameddd/ToDo" target="_blank"
+                class="inline-flex items-center gap-1 text-[11px] font-medium text-accentLight hover:underline dark:text-accentDark">
+                GitHub
+                <span>↗</span>
+              </a>
+            </div>
+            <p class="mt-1 text-xs text-slate-600 dark:text-slate-300">
+              Offline‑capable task manager with clean BLoC architecture.
+            </p>
+          </div>
+        </article>
+
+        <!-- Smart Chess -->
+        <article
+          class="project-card group cursor-pointer rounded-3xl border border-white/10 bg-white/80 p-4 shadow-soft transition hover:-translate-y-1 hover:border-accentLight/70 hover:shadow-xl dark:bg-slate-900/80"
+          data-project='{
+            "title": "Smart Chess Graduation Project",
+            "client": "Graduation Project",
+            "description": "Smart chess board integrating hardware with a Flutter mobile app.",
+            "role": "Lead Flutter & UI/UX Developer, hardware integration collaborator.",
+            "challenges": "Synchronizing real board moves with the app in real-time and keeping UX intuitive.",
+            "solutions": "Designed clear UI for game state and integrated hardware events with Flutter logic.",
+            "impact": "High impact graduation project demonstrating end‑to‑end thinking from hardware to UX.",
+            "github": "https://github.com/AbdelrhmanMohameddd/ChessApp"
+          }'>
+          <div class="relative overflow-hidden rounded-2xl">
+            <img src="assets/images/projects/4.png" alt="Smart Chess App"
+              class="h-40 w-full rounded-2xl object-cover transition duration-500 group-hover:scale-105" />
+            <div
+              class="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/10 to-transparent opacity-95">
+            </div>
+            <span
+              class="absolute left-3 top-3 rounded-full bg-accentLight/90 px-2 py-0.5 text-[11px] font-semibold text-white shadow-sm dark:bg-accentDark/90">
+              Featured · Graduation
+            </span>
+          </div>
+          <div class="mt-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Smart Chess Graduation Project</h3>
+              <a href="https://github.com/AbdelrhmanMohameddd/ChessApp" target="_blank"
+                class="inline-flex items-center gap-1 text-[11px] font-medium text-accentLight hover:underline dark:text-accentDark">
+                GitHub
+                <span>↗</span>
+              </a>
+            </div>
+            <p class="mt-1 text-xs text-slate-600 dark:text-slate-300">
+              Hardware‑integrated smart chess experience powered by Flutter.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Certificates -->
+    <section id="certificates" class="section-observe mt-16 scroll-mt-24">
+      <h2 class="section-heading">Certificates</h2>
+      <div class="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+        <!-- Flutter Development – Route Academy -->
+        <article
+          class="certificate-card group relative rounded-3xl border border-white/10 bg-white/80 p-4 shadow-soft transition hover:-translate-y-1 hover:border-accentLight/70 hover:shadow-xl dark:bg-slate-900/80">
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Flutter Development Certificate</h3>
+              <p class="mt-1 text-xs text-slate-600 dark:text-slate-300">Route Academy · 2024</p>
+            </div>
+            <span
+              class="rounded-full bg-secondaryLight/80 px-2 py-0.5 text-[11px] font-semibold text-slate-900 shadow-sm dark:bg-secondaryDark/80 dark:text-white">Flutter</span>
+          </div>
+          <a href="https://drive.google.com/file/u/1/d/1LwIXOJXNeLJK3VF2l69THs1tG_lomCIg/view?usp=sharing"
+            target="_blank"
+            class="mt-3 inline-flex items-center gap-1 text-[11px] font-medium text-accentLight hover:underline dark:text-accentDark">
+            View Certificate
+            <span>↗</span>
+          </a>
+        </article>
+
+        <!-- NTI Flutter -->
+        <article
+          class="certificate-card group relative rounded-3xl border border-white/10 bg-white/80 p-4 shadow-soft transition hover:-translate-y-1 hover:border-accentLight/70 hover:shadow-xl dark:bg-slate-900/80">
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <h3 class="text-sm font-semibold text-slate-900 dark:text-white">NTI Flutter Developer Certificate</h3>
+              <p class="mt-1 text-xs text-slate-600 dark:text-slate-300">NTI · 2025</p>
+            </div>
+            <span
+              class="rounded-full bg-secondaryLight/80 px-2 py-0.5 text-[11px] font-semibold text-slate-900 shadow-sm dark:bg-secondaryDark/80 dark:text-white">Flutter</span>
+          </div>
+          <a href="https://drive.google.com/file/d/1Ls-sUAOCEqfEvNNvTAeNhBKYdYDRUCW1/view" target="_blank"
+            class="mt-3 inline-flex items-center gap-1 text-[11px] font-medium text-accentLight hover:underline dark:text-accentDark">
+            View Certificate
+            <span>↗</span>
+          </a>
+        </article>
+
+        <!-- IEEE Instructor -->
+        <article
+          class="certificate-card group relative rounded-3xl border border-white/10 bg-white/80 p-4 shadow-soft transition hover:-translate-y-1 hover:border-accentLight/70 hover:shadow-xl dark:bg-slate-900/80">
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <h3 class="text-sm font-semibold text-slate-900 dark:text-white">IEEE Instructor Recognition</h3>
+              <p class="mt-1 text-xs text-slate-600 dark:text-slate-300">IEEE · 2025</p>
+            </div>
+            <span
+              class="rounded-full bg-green-500/90 px-2 py-0.5 text-[11px] font-semibold text-white shadow-sm">Teaching</span>
+          </div>
+          <a href="https://drive.google.com/file/d/1M8eRFd_J45uMbdnClHc8LBaVSsuQc5rE/view" target="_blank"
+            class="mt-3 inline-flex items-center gap-1 text-[11px] font-medium text-accentLight hover:underline dark:text-accentDark">
+            View Certificate
+            <span>↗</span>
+          </a>
+        </article>
+
+        <!-- Ramadan Competition -->
+        <article
+          class="certificate-card group relative rounded-3xl border border-white/10 bg-white/80 p-4 shadow-soft transition hover:-translate-y-1 hover:border-accentLight/70 hover:shadow-xl dark:bg-slate-900/80">
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Ramadan Competition – 1st Place</h3>
+              <p class="mt-1 text-xs text-slate-600 dark:text-slate-300">Mobile App – Flutter</p>
+            </div>
+            <span
+              class="rounded-full bg-accentLight/90 px-2 py-0.5 text-[11px] font-semibold text-white shadow-sm dark:bg-accentDark/90">Award</span>
+          </div>
+          <a href="https://drive.google.com/file/d/1MHoOGb4hv0oE2kzp2-8kmM5wa4hsBazA/view" target="_blank"
+            class="mt-3 inline-flex items-center gap-1 text-[11px] font-medium text-accentLight hover:underline dark:text-accentDark">
+            View Certificate
+            <span>↗</span>
+          </a>
+        </article>
+
+        <!-- Website Development 1st place -->
+        <article
+          class="certificate-card group relative rounded-3xl border border-white/10 bg-white/80 p-4 shadow-soft transition hover:-translate-y-1 hover:border-accentLight/70 hover:shadow-xl dark:bg-slate-900/80">
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Website Development – 1st Place</h3>
+              <p class="mt-1 text-xs text-slate-600 dark:text-slate-300">Competition Award</p>
+            </div>
+            <span
+              class="rounded-full bg-yellow-400/90 px-2 py-0.5 text-[11px] font-semibold text-slate-900 shadow-sm">Prize</span>
+          </div>
+          <a href="https://drive.google.com/file/d/1MCfAuJ_O0qjB5O8IyUntg-e4p9IzRvqA/view" target="_blank"
+            class="mt-3 inline-flex items-center gap-1 text-[11px] font-medium text-accentLight hover:underline dark:text-accentDark">
+            View Certificate
+            <span>↗</span>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="section-observe mt-16 scroll-mt-24">
+      <h2 class="section-heading">Testimonials</h2>
+      <div
+        class="mt-8 grid gap-6 rounded-3xl border border-white/10 bg-white/80 p-6 shadow-soft backdrop-blur-md dark:bg-slate-900/80 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+        <!-- Carousel -->
+        <div>
+          <div id="testimonial-content">
+            <!-- Filled dynamically -->
+          </div>
+          <div class="mt-4 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+            <div class="flex items-center gap-1">
+              <button id="testimonial-prev"
+                class="flex h-7 w-7 items-center justify-center rounded-full border border-white/10 bg-secondaryLight/40 text-slate-900 transition hover:bg-secondaryLight/70 dark:bg-secondaryDark/40 dark:text-white">
+                ‹
+              </button>
+              <button id="testimonial-next"
+                class="flex h-7 w-7 items-center justify-center rounded-full border border-white/10 bg-secondaryLight/40 text-slate-900 transition hover:bg-secondaryLight/70 dark:bg-secondaryDark/40 dark:text-white">
+                ›
+              </button>
+            </div>
+            <div id="testimonial-indicators" class="flex items-center gap-1"></div>
+          </div>
+        </div>
+
+        <!-- Side note -->
+        <div class="text-xs text-slate-600 dark:text-slate-300">
+          <p>
+            These quotes reflect how I work with clients and students:
+            <span class="font-semibold">clear communication</span>, <span class="font-semibold">ownership</span>, and a
+            focus on <span class="font-semibold">results</span>.
+          </p>
+          <p class="mt-3">
+            I aim to be not only a developer but also a partner who understands your goals and helps you reach them
+            faster.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="section-observe mt-16 scroll-mt-24">
+      <h2 class="section-heading">Services Offered</h2>
+      <div class="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+        <article
+          class="service-card group rounded-3xl border border-white/10 bg-white/80 p-5 text-sm shadow-soft transition hover:-translate-y-1 hover:border-accentLight/70 hover:shadow-xl dark:bg-slate-900/80">
+          <div
+            class="mb-3 flex h-10 w-10 items-center justify-center rounded-2xl bg-secondaryLight/80 text-lg text-slate-900 shadow-sm dark:bg-secondaryDark/80 dark:text-white">
+            📱
+          </div>
+          <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Flutter Developer</h3>
+          <p class="mt-2 text-xs text-slate-600 dark:text-slate-300">
+            End‑to‑end Flutter app development: architecture, UI/UX, API integration, deployment, and performance
+            optimization.
+          </p>
+        </article>
+
+        <article
+          class="service-card group rounded-3xl border border-white/10 bg-white/80 p-5 text-sm shadow-soft transition hover:-translate-y-1 hover:border-accentLight/70 hover:shadow-xl dark:bg-slate-900/80">
+          <div
+            class="mb-3 flex h-10 w-10 items-center justify-center rounded-2xl bg-secondaryLight/80 text-lg text-slate-900 shadow-sm dark:bg-secondaryDark/80 dark:text-white">
+            🎓
+          </div>
+          <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Freelance Instructor</h3>
+          <p class="mt-2 text-xs text-slate-600 dark:text-slate-300">
+            Flutter and mobile development training for companies, academies, and students – from basics to advanced.
+          </p>
+        </article>
+
+        <article
+          class="service-card group rounded-3xl border border-white/10 bg-white/80 p-5 text-sm shadow-soft transition hover:-translate-y-1 hover:border-accentLight/70 hover:shadow-xl dark:bg-slate-900/80">
+          <div
+            class="mb-3 flex h-10 w-10 items-center justify-center rounded-2xl bg-secondaryLight/80 text-lg text-slate-900 shadow-sm dark:bg-secondaryDark/80 dark:text-white">
+            🎤
+          </div>
+          <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Soft Skills Trainer</h3>
+          <p class="mt-2 text-xs text-slate-600 dark:text-slate-300">
+            Workshops on communication, teamwork, presentation, and career skills for tech students and juniors.
+          </p>
+        </article>
+
+        <article
+          class="service-card group rounded-3xl border border-white/10 bg-white/80 p-5 text-sm shadow-soft transition hover:-translate-y-1 hover:border-accentLight/70 hover:shadow-xl dark:bg-slate-900/80">
+          <div
+            class="mb-3 flex h-10 w-10 items-center justify-center rounded-2xl bg-secondaryLight/80 text-lg text-slate-900 shadow-sm dark:bg-secondaryDark/80 dark:text-white">
+            🎙️
+          </div>
+          <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Moderator / Speaker</h3>
+          <p class="mt-2 text-xs text-slate-600 dark:text-slate-300">
+            Technical sessions moderation, talks about Flutter, career paths, and soft skills for events and meetups.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section-observe mt-16 scroll-mt-24">
+      <div class="grid gap-8 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+        <!-- Contact Info -->
+        <div>
+          <h2 class="section-heading">Get in Touch</h2>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-300">
+            Let's build something meaningful – whether it's a production app, a training program, or a workshop for your
+            team.
+          </p>
+
+          <dl class="mt-5 space-y-3 text-sm">
+            <div class="flex items-center gap-3">
+              <dt class="w-6 text-center text-lg">📱</dt>
+              <dd><a href="https://wa.me/201278814819" target="_blank"
+                  class="text-accentLight hover:underline dark:text-accentDark">WhatsApp: 01278814819</a></dd>
+            </div>
+            <div class="flex items-center gap-3">
+              <dt class="w-6 text-center text-lg">📧</dt>
+              <dd><a href="mailto:abdelrhman.flutter.dev@gmail.com"
+                  class="text-accentLight hover:underline dark:text-accentDark">abdelrhman.flutter.dev@gmail.com</a>
+              </dd>
+            </div>
+            <div class="flex items-center gap-3">
+              <dt class="w-6 text-center text-lg">💼</dt>
+              <dd><a href="https://www.linkedin.com/in/abdulrahmanmohamd/" target="_blank"
+                  class="text-accentLight hover:underline dark:text-accentDark">LinkedIn Profile</a></dd>
+            </div>
+            <div class="flex items-center gap-3">
+              <dt class="w-6 text-center text-lg">💻</dt>
+              <dd><a href="https://github.com/AbdelrhmanMohameddd" target="_blank"
+                  class="text-accentLight hover:underline dark:text-accentDark">GitHub: AbdelrhmanMohameddd</a></dd>
+            </div>
+            <div class="flex items-center gap-3">
+              <dt class="w-6 text-center text-lg">📍</dt>
+              <dd class="text-slate-700 dark:text-slate-200">Zagazig, Sharqia, Egypt</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Contact Form -->
+        <div
+          class="rounded-3xl border border-white/10 bg-white/80 p-5 shadow-soft backdrop-blur-md dark:bg-slate-900/80">
+          <form id="contact-form" class="space-y-3 text-sm">
+            <div>
+              <label for="name" class="text-xs font-medium text-slate-700 dark:text-slate-200">Full Name</label>
+              <input id="name" name="name" type="text" required
+                class="mt-1 block w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-slate-900 shadow-sm transition focus:border-accentLight focus:outline-none focus:ring-2 focus:ring-accentLight/60 dark:border-slate-700 dark:bg-slate-900/60 dark:text-white dark:focus:border-accentDark dark:focus:ring-accentDark/60" />
+            </div>
+            <div>
+              <label for="email" class="text-xs font-medium text-slate-700 dark:text-slate-200">Email</label>
+              <input id="email" name="email" type="email" required
+                class="mt-1 block w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-slate-900 shadow-sm transition focus:border-accentLight focus:outline-none focus:ring-2 focus:ring-accentLight/60 dark:border-slate-700 dark:bg-slate-900/60 dark:text-white dark:focus:border-accentDark dark:focus:ring-accentDark/60" />
+            </div>
+            <div>
+              <label for="subject" class="text-xs font-medium text-slate-700 dark:text-slate-200">Subject</label>
+              <input id="subject" name="subject" type="text" required
+                class="mt-1 block w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-slate-900 shadow-sm transition focus:border-accentLight focus:outline-none focus:ring-2 focus:ring-accentLight/60 dark:border-slate-700 dark:bg-slate-900/60 dark:text-white dark:focus:border-accentDark dark:focus:ring-accentDark/60" />
+            </div>
+            <div>
+              <label for="message" class="text-xs font-medium text-slate-700 dark:text-slate-200">Message</label>
+              <textarea id="message" name="message" rows="4" required
+                class="mt-1 block w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-slate-900 shadow-sm transition focus:border-accentLight focus:outline-none focus:ring-2 focus:ring-accentLight/60 dark:border-slate-700 dark:bg-slate-900/60 dark:text-white dark:focus:border-accentDark dark:focus:ring-accentDark/60"></textarea>
+            </div>
+            <button type="submit"
+              class="group inline-flex w-full items-center justify-center gap-2 rounded-full border border-transparent bg-accentLight px-4 py-2.5 text-sm font-semibold text-white shadow-soft transition hover:-translate-y-0.5 hover:bg-accentLight/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accentLight focus-visible:ring-offset-2 dark:bg-accentDark dark:hover:bg-accentDark/90">
+              <span>Send Message</span>
+              <span class="text-lg group-hover:translate-x-0.5">➤</span>
+            </button>
+            <p id="contact-status" class="hidden text-xs text-green-500">Thank you! Your message is ready in your mail
+              client.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Project Modal -->
+  <div id="project-modal"
+    class="fixed inset-0 z-40 hidden items-center justify-center bg-black/40 px-4 py-6 backdrop-blur-sm">
+    <div
+      class="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-white/10 bg-slate-950/95 p-6 text-sm text-slate-100 shadow-2xl">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h3 id="modal-title" class="text-lg font-semibold text-white"></h3>
+          <p id="modal-client" class="mt-1 text-xs text-secondaryLight"></p>
+        </div>
+        <button id="modal-close"
+          class="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 text-xs text-slate-200 transition hover:bg-white/10">
+          ✕
+        </button>
+      </div>
+      <div class="mt-4 space-y-3 text-xs">
+        <p id="modal-description" class="text-slate-200"></p>
+        <p><span class="font-semibold text-slate-100">Role:</span> <span id="modal-role"></span></p>
+        <p><span class="font-semibold text-slate-100">Challenges:</span> <span id="modal-challenges"></span></p>
+        <p><span class="font-semibold text-slate-100">Solutions:</span> <span id="modal-solutions"></span></p>
+        <p><span class="font-semibold text-slate-100">Results & Impact:</span> <span id="modal-impact"></span></p>
+        <a id="modal-github" href="#" target="_blank"
+          class="inline-flex items-center gap-1 text-[11px] font-medium text-accentLight hover:underline">
+          View on GitHub <span>↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="border-t border-white/10 bg-primaryLight/80 py-4 text-center text-xs text-slate-500 dark:bg-primaryDark/80 dark:text-slate-400">
+    <p>© <span id="year"></span> Abdelrahman Mohamed. All rights reserved.</p>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+
+</html>
